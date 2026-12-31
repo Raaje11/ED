@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>E-WasteGuard | Electronic Waste Verification</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="topbar">
+    <div class="container topbar-inner">
+      <a href="#inspect" class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">E-WASTEGUARD</span>
+        <span class="brand-tag mono">AI</span>
+      </a>
+      <div class="topbar-right">
+        <a href="#inspect" class="nav-link">Inspect</a>
+        <a href="#specs" class="nav-link">Model Specs</a>
+        <span class="status-pill mono"><span class="dot"></span>MOBILENETV3 · READY</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero" id="inspect">
+      <p class="eyebrow mono">ELECTRONIC WASTE INTAKE VERIFICATION</p>
+      <h1>Upload an image. Get a verified e-waste verdict.</h1>
+      <p class="subtitle">
+        Fine-tuned MobileNetV3-Large classifies electronic waste against common household materials,
+        returning an instant <strong>Accepted</strong> or <strong>Rejected</strong> decision with a clear reason.
+      </p>
+    </section>
+
+    <section class="console">
+      <!-- Left: Intake Deck -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-label mono">01 / IMAGE INTAKE</span>
+          <span id="meta" class="panel-meta mono">JPEG · PNG · WEBP · MAX 10 MB</span>
+        </div>
+
+        <div id="drop" class="dropzone" tabindex="0" role="button" aria-label="Upload an image">
+          <div class="drop-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+          </div>
+          <p class="drop-title">Drop an item photo here</p>
+          <p class="drop-sub">or choose a file from your device / capture via camera</p>
+          <div class="actions">
+            <label class="btn btn-primary">
+              Choose image
+              <input id="file" type="file" accept="image/*" hidden>
+            </label>
+            <button id="camera" type="button" class="btn btn-secondary">Use camera</button>
+          </div>
+        </div>
+
+        <div id="live" class="camera-box" hidden>
+          <video id="video" autoplay playsinline muted></video>
+          <div class="actions">
+            <button id="snap" type="button" class="btn btn-primary">Capture photo</button>
+            <button id="stop" type="button" class="btn btn-secondary">Close camera</button>
+          </div>
+        </div>
+
+        <div id="previewWrap" class="preview-wrap" hidden>
+          <img id="preview" alt="Uploaded item preview">
+          <div class="preview-bar">
+            <span id="fileInfo" class="mono"></span>
+            <button id="resetBtn" type="button" class="link-btn mono">Clear</button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <div class="control-head">
+            <label for="conf">Acceptance confidence threshold</label>
+            <output id="confOut" class="mono">50%</output>
+          </div>
+          <input id="conf" type="range" min="15" max="95" value="50" step="5">
+          <p class="control-hint">Predictions below this threshold are automatically rejected as uncertain.</p>
+        </div>
+
+        <p id="status" class="status-line mono" role="status" aria-live="polite"></p>
+      </div>
+
+      <!-- Right: Verdict & Telemetry -->
+      <div class="panel">
+        <div class="panel-head">
+          <span class="panel-label mono">02 / VERDICT &amp; REASON</span>
+          <span id="latency" class="panel-meta mono">IDLE</span>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-badge mono">AWAITING INPUT</div>
+          <h3>No image inspected yet</h3>
+          <p>
+            Upload a photo on the left to classify it. The system will verify whether it is accepted
+            electronic waste or rejected with an explicit reason code.
+          </p>
+          <ul class="check-list">
+            <li><span class="mono">ACCEPTED</span> — Verified e-waste item + hazard &amp; disposal guidance</li>
+            <li><span class="mono">REJECTED</span> — Non-e-waste material, low confidence, or invalid file</li>
+          </ul>
+        </div>
+
+        <div id="resultView" class="result-view" hidden>
+          <div id="verdictCard" class="verdict-card">
+            <div class="verdict-top">
+              <span id="verdictBadge" class="verdict-badge mono">ACCEPTED</span>
+              <span id="reasonCode" class="reason-code mono">EWASTE_DETECTED</span>
+            </div>
+            <div class="verdict-main">
+              <h2 id="predLabel">Microwave</h2>
+              <span id="predConf" class="verdict-conf mono">82.9%</span>
+            </div>
+            <p id="reasonText" class="reason-text"></p>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="stat-cell">
+              <span class="stat-label mono">CATEGORY</span>
+              <strong id="statCategory">—</strong>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label mono">HAZARD LEVEL</span>
+              <strong id="statHazard">—</strong>
+            </div>
+            <div class="stat-cell">
+              <span class="stat-label mono">E-WASTE SCORE</span>
+              <strong id="statEwaste" class="mono">—</strong>
+            </div>
+          </div>
+
+          <div class="advice-box">
+            <span class="stat-label mono">HANDLING &amp; DISPOSAL GUIDANCE</span>
+            <p id="adviceText"></p>
+          </div>
+
+          <div id="probsWrap" class="probs-wrap">
+            <div class="probs-head">
+              <span class="stat-label mono">CLASS PROBABILITY BREAKDOWN</span>
+              <span class="stat-label mono">TOP 4</span>
+            </div>
+            <div id="probsList" class="probs-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="specs" id="specs">
+      <div class="section-head">
+        <p class="eyebrow mono">TECHNICAL SPECIFICATIONS</p>
+        <h2>Model telemetry &amp; class coverage</h2>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="stat-label mono">ARCHITECTURE</span>
+          <strong class="kpi-val">MobileNetV3-Large</strong>
+          <span class="kpi-sub mono">ImageNet-1K V2 · Fine-tuned</span>
+        </div>
+        <div class="kpi-card">
+          <span class="stat-label mono">MODEL FOOTPRINT</span>
+          <strong class="kpi-val mono">16.9 MB</strong>
+          <span class="kpi-sub mono">ONNX Web · 224x224 RGB</span>
+        </div>
+        
+        <div class="kpi-card">
+          <span class="stat-label mono">VERDICT ACCURACY</span>
+          <strong class="kpi-val mono">99.7%</strong>
+          <span class="kpi-sub mono">Accept / Reject · Test Split</span>
+        </div>
+        <div class="kpi-card">
+          <span class="stat-label mono">14-CLASS ACCURACY</span>
+          <strong class="kpi-val mono">88.0%</strong>
+          <span class="kpi-sub mono">Macro-F1 88.1%</span>
+        </div>
+        
+      </div>
+
+      <div class="classes-grid">
+        <div class="panel compact">
+          <span class="stat-label mono">ACCEPTED E-WASTE CLASSES (8)</span>
+          <div class="tag-list">
+            
+            <span class="tag tag-accept mono">ACs</span>
+            
+            <span class="tag tag-accept mono">Circuit Boards</span>
+            
+            <span class="tag tag-accept mono">Compressors</span>
+            
+            <span class="tag tag-accept mono">Computers</span>
+            
+            <span class="tag tag-accept mono">Fridges</span>
+            
+            <span class="tag tag-accept mono">Laptops</span>
+            
+            <span class="tag tag-accept mono">Microwave</span>
+            
+            <span class="tag tag-accept mono">TV</span>
+            
+          </div>
+        </div>
+        <div class="panel compact">
+          <span class="stat-label mono">REJECTED NON-E-WASTE CLASSES (6)</span>
+          <div class="tag-list">
+            
+            <span class="tag tag-reject mono">Cardboard</span>
+            
+            <span class="tag tag-reject mono">Glass</span>
+            
+            <span class="tag tag-reject mono">Metal</span>
+            
+            <span class="tag tag-reject mono">Paper</span>
+            
+            <span class="tag tag-reject mono">Plastic</span>
+            
+            <span class="tag tag-reject mono">Trash</span>
+            
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="mono">E-WASTEGUARD AI · TEAM 1KS25IC400 · 1KS25IC401 · 1KS24IC33</p>
+      <p>Trained on GIZ Data Lab e-waste imagery (CC BY 4.0) and TrashNet. Disposal guidance is informational only.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.webgpu.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

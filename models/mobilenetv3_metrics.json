@@ -1,0 +1,96 @@
+{
+  "accuracy": 0.8801,
+  "macro_f1": 0.8811,
+  "binary_ewaste": {
+    "accuracy": 0.9971,
+    "precision": 0.9952,
+    "recall": 1.0,
+    "f1": 0.9976
+  },
+  "per_class": {
+    "ACs": {
+      "precision": 0.9032,
+      "recall": 0.7778,
+      "f1": 0.8358,
+      "support": 36
+    },
+    "Circuit_Boards": {
+      "precision": 0.9778,
+      "recall": 1.0,
+      "f1": 0.9888,
+      "support": 44
+    },
+    "Compressors": {
+      "precision": 1.0,
+      "recall": 0.9167,
+      "f1": 0.9565,
+      "support": 60
+    },
+    "Computers": {
+      "precision": 0.7403,
+      "recall": 0.8382,
+      "f1": 0.7862,
+      "support": 68
+    },
+    "Fridges": {
+      "precision": 0.8293,
+      "recall": 0.9067,
+      "f1": 0.8662,
+      "support": 75
+    },
+    "Laptops": {
+      "precision": 0.766,
+      "recall": 0.7826,
+      "f1": 0.7742,
+      "support": 46
+    },
+    "Microwave": {
+      "precision": 0.814,
+      "recall": 0.9459,
+      "f1": 0.875,
+      "support": 37
+    },
+    "TV": {
+      "precision": 1.0,
+      "recall": 0.7391,
+      "f1": 0.85,
+      "support": 46
+    },
+    "cardboard": {
+      "precision": 0.9556,
+      "recall": 0.86,
+      "f1": 0.9053,
+      "support": 50
+    },
+    "glass": {
+      "precision": 1.0,
+      "recall": 0.82,
+      "f1": 0.9011,
+      "support": 50
+    },
+    "metal": {
+      "precision": 0.8929,
+      "recall": 1.0,
+      "f1": 0.9434,
+      "support": 50
+    },
+    "paper": {
+      "precision": 0.8571,
+      "recall": 0.96,
+      "f1": 0.9057,
+      "support": 50
+    },
+    "plastic": {
+      "precision": 0.8958,
+      "recall": 0.86,
+      "f1": 0.8776,
+      "support": 50
+    },
+    "trash": {
+      "precision": 0.8333,
+      "recall": 0.9091,
+      "f1": 0.8696,
+      "support": 22
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "classes": [
+    {
+      "label": "ACs",
+      "raw_label": "ACs",
+      "is_ewaste": true,
+      "category": "Cooling equipment",
+      "hazard": "High",
+      "advice": "May hold refrigerant gas and oil. Do not cut pipes; have a certified recycler remove them."
+    },
+    {
+      "label": "Circuit Boards",
+      "raw_label": "Circuit_Boards",
+      "is_ewaste": true,
+      "category": "Circuit board",
+      "hazard": "Medium",
+      "advice": "Contains recoverable copper and precious metals, plus possible lead. Send to an authorised e-waste recycler."
+    },
+    {
+      "label": "Compressors",
+      "raw_label": "Compressors",
+      "is_ewaste": true,
+      "category": "Cooling equipment",
+      "hazard": "High",
+      "advice": "May hold refrigerant gas and oil. Do not cut pipes; have a certified recycler remove them."
+    },
+    {
+      "label": "Computers",
+      "raw_label": "Computers",
+      "is_ewaste": true,
+      "category": "Computer",
+      "hazard": "Medium",
+      "advice": "Wipe or remove the drives first, then use a take-back programme or authorised recycler."
+    },
+    {
+      "label": "Fridges",
+      "raw_label": "Fridges",
+      "is_ewaste": true,
+      "category": "Cooling equipment",
+      "hazard": "High",
+      "advice": "May hold refrigerant gas and oil. Do not cut pipes; have a certified recycler remove them."
+    },
+    {
+      "label": "Laptops",
+      "raw_label": "Laptops",
+      "is_ewaste": true,
+      "category": "Personal device",
+      "hazard": "High",
+      "advice": "Wipe your data first. It has a lithium battery, so use a take-back programme or authorised recycler."
+    },
+    {
+      "label": "Microwave",
+      "raw_label": "Microwave",
+      "is_ewaste": true,
+      "category": "Appliance",
+      "hazard": "Medium",
+      "advice": "Do not dismantle. Arrange pickup through a manufacturer take-back or authorised recycler."
+    },
+    {
+      "label": "TV",
+      "raw_label": "TV",
+      "is_ewaste": true,
+      "category": "Display",
+      "hazard": "High",
+      "advice": "Some displays contain mercury or leaded glass. Do not break it; use a certified recycler."
+    },
+    {
+      "label": "Cardboard",
+      "raw_label": "cardboard",
+      "is_ewaste": false,
+      "category": "Non-electronic waste",
+      "hazard": "Low",
+      "advice": "Place clean, flattened cardboard in standard paper/cardboard recycling."
+    },
+    {
+      "label": "Glass",
+      "raw_label": "glass",
+      "is_ewaste": false,
+      "category": "Non-electronic waste",
+      "hazard": "Low",
+      "advice": "Rinse and place glass items in regular glass recycling."
+    },
+    {
+      "label": "Metal",
+      "raw_label": "metal",
+      "is_ewaste": false,
+      "category": "Non-electronic waste",
+      "hazard": "Low",
+      "advice": "Household cans and scrap metal belong in standard metal recycling, not e-waste."
+    },
+    {
+      "label": "Paper",
+      "raw_label": "paper",
+      "is_ewaste": false,
+      "category": "Non-electronic waste",
+      "hazard": "Low",
+      "advice": "Dispose of paper in regular paper recycling."
+    },
+    {
+      "label": "Plastic",
+      "raw_label": "plastic",
+      "is_ewaste": false,
+      "category": "Non-electronic waste",
+      "hazard": "Low",
+      "advice": "Sort into household plastic recycling according to local guidelines."
+    },
+    {
+      "label": "Trash",
+      "raw_label": "trash",
+      "is_ewaste": false,
+      "category": "Non-electronic waste",
+      "hazard": "Low",
+      "advice": "Dispose of general non-recyclable waste in regular municipal trash."
+    }
+  ]
+}
